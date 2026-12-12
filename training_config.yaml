@@ -1,0 +1,17 @@
+model: yolov8n.pt        # COCO pretrained, 10-class head for VisDrone
+data: visdrone_corrected.yaml
+epochs: 50
+batch: 16
+imgsz: 640
+optimizer: AdamW         # chosen by optimizer=auto
+lr0: 0.000714            # chosen by optimizer=auto (the requested 0.01 was ignored)
+momentum: 0.9
+lrf: 0.01
+weight_decay: 0.0005
+warmup_epochs: 3.0
+patience: 100
+seed: 0
+deterministic: true
+amp: true
+close_mosaic: 10
+augmentation: {mosaic: 1.0, fliplr: 0.5, scale: 0.5, translate: 0.1, hsv_h: 0.015, hsv_s: 0.7, hsv_v: 0.4, erasing: 0.4}
